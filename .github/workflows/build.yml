@@ -15,9 +15,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y wget xz-utils make clang
-          wget https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.1/OpenOrbis-PS4-Toolchain-0.5.1-Linux.tar.xz -O toolchain.tar.xz
+          curl -sL https://github.com/illusion0001/OpenOrbis-PS4-Toolchain/releases/latest/download/toolchain.tar.gz -o toolchain.tar.gz
           sudo mkdir -p /opt/OpenOrbis
-          sudo tar -xf toolchain.tar.xz -C /opt/OpenOrbis
+          sudo tar -xzf toolchain.tar.gz -C /opt/OpenOrbis
           echo "/opt/OpenOrbis/bin" >> $GITHUB_PATH
           echo "OO_PS4_TOOLCHAIN=/opt/OpenOrbis" >> $GITHUB_ENV
 
