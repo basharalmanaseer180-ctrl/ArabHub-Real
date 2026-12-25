@@ -1,0 +1,31 @@
+name: Build ArabHub PKG
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: openorbis/toolchain:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build eboot.bin
+        run: |
+          make
+
+      - name: Create PKG structure
+        run: |
+          mkdir -p pkg/sce_sys
+          cp eboot.bin pkg/
+          echo "ArabHub" > pkg/sce_sys/icon0.png
+          ls -R
+
+      - name: Upload eboot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArabHub-eboot
+          path: eboot.bin
