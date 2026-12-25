@@ -9,21 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: openorbis/toolchain:latest
+      image: ghcr.io/openorbis/openorbis-ps4-toolchain:latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Build eboot.bin
-        run: |
-          make
-
-      - name: Create PKG structure
-        run: |
-          mkdir -p pkg/sce_sys
-          cp eboot.bin pkg/
-          echo "ArabHub" > pkg/sce_sys/icon0.png
-          ls -R
-
+        run: make
       - name: Upload eboot
         uses: actions/upload-artifact@v4
         with:
