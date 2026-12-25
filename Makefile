@@ -1,4 +1,3 @@
-## ArabHub PS4 - Real Makefile
 TARGET := ArabHub
 TITLE := ArabHub
 TITLE_ID := ARAB00001
@@ -8,7 +7,7 @@ OBJS := source/main.o
 EE_BIN := $(TARGET).elf
 EE_BIN_PKD := eboot.bin
 
-OO_PS4_TOOLCHAIN := /opt/openorbis
+OO_PS4_TOOLCHAIN := /opt/OpenOrbis
 CC := $(OO_PS4_TOOLCHAIN)/bin/clang
 LINKER := $(OO_PS4_TOOLCHAIN)/bin/ld.lld
 
